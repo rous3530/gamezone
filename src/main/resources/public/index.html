@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone - Inicio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">GAMEZONE</div>
+    <nav>
+        <a href="index.html" class="active">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="inventario.html">Inventario</a>
+        <a href="ventas.html">Punto de Venta</a>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="card">
+        <h1>Sistema de Gestión GameZone</h1>
+        <p class="subtitle">Conectado en tiempo real a MySQL en la nube con Lista Enlazada, Cola FIFO, Pila LIFO, QuickSort y Búsqueda Binaria.</p>
+
+        <div class="grid-cards">
+            <div class="card">
+                <h2>Catálogo</h2>
+                <p class="subtitle">Consulta disponibilidad, ordena por precio o nombre (QuickSort) y busca en O(log n).</p>
+                <a href="catalogo.html" class="btn btn-primary">Explorar Catálogo</a>
+            </div>
+
+            <div class="card">
+                <h2>Inventari</h2>
+                <p class="subtitle">Registra nuevos videojuegos, modifica precios/stock o elimina registros.</p>
+                <a href="inventario.html" class="btn btn-primary">Gestionar Inventario</a>
+            </div>
+
+            <div class="card">
+                <h2>Punto de Venta</h2>
+                <p class="subtitle">Procesa ventas mediante Cola FIFO con descuento automático de stock en MySQL.</p>
+                <a href="ventas.html" class="btn btn-accent">Ir a Caja</a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone - Catálogo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">GAMEZONE</div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html" class="active">Catálogo</a>
+        <a href="inventario.html">Inventario</a>
+        <a href="ventas.html">Punto de Venta</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>Catálogo de Videojuegos</h1>
+    <p class="subtitle">Filtra en tiempo real, ordena mediante QuickSort o ejecuta Búsqueda Binaria por ID o nombre exacto.</p>
+
+    <div id="alerta-sistema" class="alert"></div>
+
+    <div class="card">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Criterio de búsqueda</label>
+                <select id="criterio-busqueda">
+                    <option value="nombre">Nombre del juego</option>
+                    <option value="genero">Género (Acción, RPG, Aventura)</option>
+                    <option value="id">ID Exacto (Búsqueda Binaria)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Valor a buscar</label>
+                <input type="text" id="valor-busqueda" placeholder="Ej. Zelda, RPG o 1..." onkeyup="buscarVideojuego()">
+            </div>
+            <div class="form-group">
+                <label>Ordenar (QuickSort)</label>
+                <select onchange="ordenarCatalogoQuickSort(this.value)">
+                    <option value="ID">Por ID</option>
+                    <option value="PRECIO">Precio (Menor a Mayor)</option>
+                    <option value="NOMBRE">Nombre (A - Z)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="button" class="btn btn-primary" onclick="buscarBinario()">Búsqueda Binaria O(log n)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Videojuego</th>
+                <th>Género</th>
+                <th>Plataforma</th>
+                <th>Precio Unitario</th>
+                <th>Disponibilidad</th>
+            </tr>
+            </thead>
+            <tbody id="tabla-catalogo-body"></tbody>
+        </table>
+    </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

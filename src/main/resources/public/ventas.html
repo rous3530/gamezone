@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone - Punto de Venta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">GAMEZONE</div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="inventario.html">Inventario</a>
+        <a href="ventas.html" class="active">Punto de Venta</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>Punto de Venta (POS)</h1>
+    <p class="subtitle">Cada compra pasa por la Cola FIFO, descuenta stock en MySQL y registra el folio en tiempo real.</p>
+
+    <div id="alerta-sistema" class="alert"></div>
+
+    <div class="card">
+        <h2>Registrar Nueva Venta</h2>
+        <form class="form-grid" onsubmit="registrarVenta(event)">
+            <div class="form-group">
+                <label>Seleccionar Videojuego</label>
+                <select id="venta-id-juego" required></select>
+            </div>
+            <div class="form-group">
+                <label>Cantidad</label>
+                <input type="number" id="venta-cantidad" min="1" value="1" required>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-accent">Confirmar Venta</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card table-wrapper">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h2 style="margin:0;">Historial de Ventas</h2>
+            <div style="font-size:1.15rem; font-weight:bold;">
+                Ingresos Totales: <span id="ingresos-totales" style="color:var(--accent);">$0.00</span>
+            </div>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>Folio</th>
+                <th>Videojuego</th>
+                <th>Cantidad</th>
+                <th>Precio Unit.</th>
+                <th>Total</th>
+                <th>Fecha y Hora</th>
+            </tr>
+            </thead>
+            <tbody id="tabla-ventas-body"></tbody>
+        </table>
+    </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
